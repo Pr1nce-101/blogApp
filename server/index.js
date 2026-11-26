@@ -13,7 +13,11 @@ import uploadRoutes from './routes/uploads.js'
 const app = express()
 
 // Middleware
-app.use(cors({ origin: 'http://localhost:5173' }))
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((s) => s.trim().replace(/\/$/, ''))
+
+app.use(cors({ origin: allowedOrigins }))
 app.use(express.json())
 
 
