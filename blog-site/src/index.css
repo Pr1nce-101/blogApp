@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #143e30;
+  --color-teal: #38887b;
+  --color-moss: #366761;
+  --color-cream: #e9e8e4;
+  --color-clay: #ccb2a5;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+}
