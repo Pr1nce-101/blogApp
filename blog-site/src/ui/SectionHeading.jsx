@@ -11,7 +11,7 @@ export default function SectionHeading({
   const alignment = align === 'center' ? 'mx-auto text-center' : ''
 
   return (
-    <div className={`max-w-2xl ${alignment}`}>
+    <div className={`max-w-5xl ${alignment}`}>
       {label && (
         <Badge dark={dark} className="mb-4">
           {label}

@@ -8,7 +8,7 @@ export default function PostRow({
   likes = 0, dislikes = 0, comments = 0,
 }) {
   return (
-    <article className="group relative flex flex-col gap-6 border-b border-clay/80 py-10 md:flex-row md:items-start md:gap-12">
+    <section className="group relative flex flex-col gap-6 border-b border-clay/80 py-10 md:flex-row md:items-start md:gap-12">
       {/* text */}
       <div className="min-w-0 flex-1">
         <h2 className="text-2xl font-semibold leading-tight text-forest md:text-4xl">
@@ -24,7 +24,7 @@ export default function PostRow({
 
       {/* author */}
       <div className="flex items-center gap-3 md:w-24 md:flex-col md:gap-2">
-        <Avatar name={author} size="xl" />
+        <Avatar name={author} />
         <span className="text-sm font-medium text-moss">{author}</span>
       </div>
 
@@ -41,6 +41,6 @@ export default function PostRow({
           <ArrowRight className="size-5" />
         </span>
       </div>
-    </article>
+    </section>
   )
 }

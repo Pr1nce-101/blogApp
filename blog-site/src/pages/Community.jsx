@@ -11,7 +11,7 @@ import useFetch from '../hooks/useFetch'
 import { getPosts } from '../api/posts'
 import { formatDate } from '../utils/time'
 
-const PAGE_SIZE = 4
+const PAGE_SIZE = 10
 
 const categories = [
   { value: 'all', label: 'All' },
@@ -91,7 +91,7 @@ export default function Community() {
         )}
       </div>
 
-      <div className="mt-14">
+      <div className="mt-14 w-full max-w-full">
         <Pagination page={page} totalPages={totalPages} onChange={handlePage} />
       </div>
     </Container>

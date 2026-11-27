@@ -1,7 +1,7 @@
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import IconCircle from "../ui/IconCircle";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Avatar from "../ui/Avatar";
 import useFetch from "../hooks/useFetch";
 import { getAnnouncements } from "../api/announcements";
@@ -17,7 +17,7 @@ const banner = {
 function AnnouncementSlide({ date, color, title, text }) {
   return (
     <div className="shrink-0 w-full md:w-1/3 px-3">
-      <article className="overflow-hidden rounded-3xl bg-cream">
+      <div className="overflow-hidden rounded-3xl bg-cream">
 
         <div className={`${color} flex h-32 items-end p-7 text-3xl font-bold tracking-tight text-cream`}>
             {date}
@@ -32,7 +32,7 @@ function AnnouncementSlide({ date, color, title, text }) {
             <span className="text-sm font-medium text-moss">Posted by Admin</span>
             </div>
         </div>
-        </article>
+    </div>
  
     </div>
   )
@@ -42,17 +42,29 @@ export default function Announcements() {
 
     const [index, setIndex] = useState(0)
 
+    const [visible, setVisible] = useState(3)
+
     const { data, loading } = useFetch(getAnnouncements)
 
     const announcements = data ?? []
 
-    const visible = 3
+    useEffect(() => {
+        const handleResize = () => {
+        // Set 1 visible item on mobile (< 768px), 3 on web/desktop
+        setVisible(window.innerWidth < 768 ? 1 : 3);
+        };
+
+        handleResize(); // Run once on mount to set initial screen size
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);  
 
     const max = Math.max(0, announcements.length - visible)
 
     const next = () => setIndex(i => i >= max ? 0 : i + 1)
 
     const prev = () => setIndex(i => i <= 0 ? max : i - 1)
+ 
 
     if (loading) return null
 
@@ -86,7 +98,7 @@ export default function Announcements() {
                 </div>
                 </div>
             <div className="overflow-hidden">
-                <div className="flex transition-transform duration-500"
+                <div className="flex transition-transform duration-400"
                     style={{ transform: `translateX(-${index * (100 / visible)}%)` }}>
                     {announcements.map((a) => (
                     <AnnouncementSlide key={a.id} date={a.dateLabel} color={banner[a.color]} title={a.title} text={a.text} />
