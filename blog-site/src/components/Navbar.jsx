@@ -18,28 +18,9 @@ const linkClass = ({ isActive }) =>
   }`
 
 export default function Navbar() {
-
   const { user, logout } = useAuth()   
+  const isAdmin = user?.role === 'admin'
   const [open, setOpen] = useState(false)
-  
-
-  {user?.role === 'admin' && (
-      <Link to="/admin" className="text-sm font-medium text-moss transition hover:text-forest">Admin</Link>
-    )}
-    {user ? (
-      <div className="flex items-center gap-3">
-        <Avatar name={user.name} />
-        <button
-          type="button"
-          onClick={logout}
-          className="text-sm font-medium text-moss transition hover:text-forest"
-        >
-          Log out
-        </button>
-      </div>
-    ) : (
-      <Button to="/login">Log in</Button>
-    )}
 
   return (
     <header className="py-5">
@@ -56,13 +37,30 @@ export default function Navbar() {
             </ul>
           </div>
 
+          {/* desktop, right side */}
           <div className="hidden items-center gap-6 md:flex">
-            <Link to="/admin" className="text-sm font-medium text-moss transition hover:text-forest">
-              Admin
-            </Link>
-            {user ? <Avatar name={user.name} /> : <Button to="/login">Log in</Button>}
+            {isAdmin && (
+              <Link to="/admin" className="text-sm font-medium text-moss transition hover:text-forest">
+                Admin
+              </Link>
+            )}
+            {user ? (
+              <div className="flex items-center gap-3">
+                <Avatar name={user.name} />
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="text-sm font-medium text-moss transition hover:text-forest"
+                >
+                  Log out
+                </button>
+              </div>
+            ) : (
+              <Button to="/login">Log in</Button>
+            )}
           </div>
 
+          {/* mobile menu button */}
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -78,6 +76,7 @@ export default function Navbar() {
           </button>
         </nav>
 
+        {/* mobile dropdown */}
         {open && (
           <div className="mt-4 space-y-1 rounded-2xl bg-white/60 p-4 ring-1 ring-clay/60 md:hidden">
             {links.map((l) => (
@@ -95,14 +94,26 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <Link
-              to="/admin"
-              onClick={() => setOpen(false)}
-              className="block rounded-xl px-4 py-3 text-base font-medium text-moss hover:bg-clay/20"
-            >
-              Admin
-            </Link>
-            {!user && (
+
+            {isAdmin && (
+              <Link
+                to="/admin"
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-4 py-3 text-base font-medium text-moss hover:bg-clay/20"
+              >
+                Admin
+              </Link>
+            )}
+
+            {user ? (
+              <button
+                type="button"
+                onClick={() => { logout(); setOpen(false) }}
+                className="block w-full rounded-xl px-4 py-3 text-left text-base font-medium text-moss hover:bg-clay/20"
+              >
+                Log out
+              </button>
+            ) : (
               <Button to="/login" className="mt-2 w-full" onClick={() => setOpen(false)}>
                 Log in
               </Button>
